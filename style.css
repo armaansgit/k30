@@ -32,7 +32,7 @@ html {
 }
 
 body {
-    font: italic 1em/var(--lh) 'Ascender Sans', sans-serif;
+    font: 1em/var(--lh) 'Ascender Sans', sans-serif;
     padding: 16vh 2em 0;
     background: #fff;
     color: #111;

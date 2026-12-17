@@ -47,7 +47,7 @@ def template(title, content, back, use_katex=True, body_class=""):
 {content}
     </main>
     <footer>
-        <a href="{back}"><i>../</i></a>
+        <a href="{back}">../</a>
         <div id="clock-container"></div>
     </footer>
     <script>
@@ -130,9 +130,6 @@ def build_post(slug, md_path, src_dir):
     # restore math
     html_body = restore_math(html_body, math_store)
 
-    # make title italic
-    html_body = re.sub(r'<h1>(.*?)</h1>', r'<h1><em>\1</em></h1>', html_body, count=1)
-
     has_math = len(math_store) > 0
     page = template(title, f"        {html_body}", "/posts/", use_katex=has_math)
 
@@ -154,7 +151,7 @@ def build_posts_index(posts):
     """Generate posts/index.html."""
     total = len(posts)
     links = "\n".join(
-        f'        <a href="/posts/{slug}/">{total - i}. <i>{title}</i></a>' for i, (slug, title, _) in enumerate(posts)
+        f'        <a href="/posts/{slug}/">{total - i}. {title}</a>' for i, (slug, title, _) in enumerate(posts)
     )
     content = f"        <h1>Posts</h1>\n{links}"
     page = template("Posts", content, "/", use_katex=False)
@@ -167,7 +164,7 @@ def build_homepage(posts):
     recent = posts[:7]  # show 7 most recent on homepage
     total = len(posts)
     links = "\n".join(
-        f'        <a href="/posts/{slug}/">{total - i}. <i>{title}</i></a>' for i, (slug, title, _) in enumerate(recent)
+        f'        <a href="/posts/{slug}/">{total - i}. {title}</a>' for i, (slug, title, _) in enumerate(recent)
     )
     if links:
         content = f"""<div id="home-container">
@@ -218,8 +215,6 @@ def build_kread_chapter(book_slug, ch_slug, md_path, src_dir):
     text, math_store = protect_math(raw)
     html_body = markdown.markdown(text, extensions=["fenced_code", "tables"])
     html_body = restore_math(html_body, math_store)
-    html_body = re.sub(r'<h1>(.*?)</h1>', r'<h1><em>\1</em></h1>', html_body, count=1)
-    
     has_math = len(math_store) > 0
     back_link = f"/info/kreads/{book_slug}/"
     page = template(title, f"        {html_body}", back_link, use_katex=has_math)
@@ -245,7 +240,7 @@ def build_kreads_indexes(books):
     # 1. Build index for each book (listing chapters)
     for book_slug, chapters in books.items():
         links = "\n".join(
-            f'        <a href="/info/kreads/{book_slug}/{ch_slug}/">{i+1}. <i>{title}</i></a><br>' for i, (ch_slug, title) in enumerate(chapters)
+            f'        <a href="/info/kreads/{book_slug}/{ch_slug}/">{i+1}. {title}</a><br>' for i, (ch_slug, title) in enumerate(chapters)
         )
         content = f"        <h1>{book_slug}</h1>\n        <p>-</p>\n{links}"
         page = template(book_slug, content, "/info/kreads/", use_katex=False)
