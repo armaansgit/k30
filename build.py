@@ -31,9 +31,10 @@ KATEX_HEAD = (
 )
 
 
-def template(title, content, back, use_katex=True, body_class=""):
+def template(title, content, back, use_katex=True, body_class="", footer_links=None):
     katex = f"\n    {KATEX_HEAD}" if use_katex else ""
     v = int(time.time())
+    footer_nav = footer_links if footer_links is not None else f'<a href="{back}">../</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,7 +48,7 @@ def template(title, content, back, use_katex=True, body_class=""):
 {content}
     </main>
     <footer>
-        <a href="{back}">../</a>
+        {footer_nav}
         <div id="clock-container"></div>
     </footer>
     <script>
@@ -179,16 +180,11 @@ def build_homepage(posts):
 
     footer_links = []
     if posts:
-        footer_links.append('<a href="/posts/"><i>v</i></a>')
-    footer_links.append('<a href="/info/"><i>Info</i></a>')
+        footer_links.append('<a href="/posts/">v</a>')
+    footer_links.append('<a href="/info/">Info</a>')
 
-    page = template(SITE_TITLE_TEXT, content, "/", use_katex=False, body_class="home")
-    # custom footer for homepage
     footer_html = "\n        ".join(footer_links)
-    page = page.replace(
-        '<a href="/"><i>../</i></a>',
-        footer_html
-    )
+    page = template(SITE_TITLE_TEXT, content, "/", use_katex=False, body_class="home", footer_links=footer_html)
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
 
