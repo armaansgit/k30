@@ -259,7 +259,12 @@ def build_kreads_indexes(books):
         <i>Allama Iqbal</i><br>
         <i>Georg Wilhelm Friedrich Hegel</i><br>
         <i>Johann Wolfgang von Goethe</i><br>
-        <i>Friedrich Nietzsche</i><br>"""
+        <i>Friedrich Nietzsche</i><br>
+        <i>Jalal al-Din Muhammad Rumi</i><br>
+        <i>William Wordsworth</i><br>
+        <i>John Keats</i><br>
+        <i>Immanuel Kant</i><br>
+        <i>Taqi al-Din Ahmad ibn Abd al-Halim Ibn Taymiyyah</i><br>"""
     authors_page = template("My preeminent philosophical influence", authors_content, "/info/kreads/", use_katex=False)
     authors_dir = INFO_KREADS_DIR / "my-preeminent-philosophical-influence"
     authors_dir.mkdir(parents=True, exist_ok=True)
